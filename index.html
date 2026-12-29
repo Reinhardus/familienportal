@@ -5,49 +5,167 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Familienportal Wüst</title>
+
 <style>
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #10243a;
+  background: #101d30;
   color: white;
-  text-align: center;
 }
-header { padding: 55px 20px; }
-h1 { font-size: 36px; }
-.menu {
+
+header {
+  text-align: center;
+  padding: 55px 20px 35px;
+  background: linear-gradient(135deg,#173b5b,#10243a);
+}
+
+header h1 {
+  font-size: 38px;
+  margin: 0 0 12px;
+}
+
+header p { color: #c3d3e2; }
+
+main {
+  max-width: 1050px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.section {
+  margin-bottom: 30px;
+  padding: 25px;
+  background: #192d44;
+  border-radius: 16px;
+}
+
+.section h2 {
+  margin-top: 0;
+  font-size: 23px;
+}
+
+.grid {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-  max-width: 900px;
-  margin: 20px auto;
-  padding: 20px;
+  gap: 15px;
 }
+
 .card {
-  background: #203d59;
-  padding: 35px 20px;
-  border-radius: 16px;
+  display: block;
+  padding: 22px;
+  border-radius: 12px;
+  background: #294663;
   color: white;
   text-decoration: none;
-  font-size: 20px;
+  transition: 0.2s;
 }
-.card:hover { background: #315777; }
-footer { padding: 30px; color: #b8c8d8; }
+
+.card:hover {
+  background: #3c6287;
+  transform: translateY(-3px);
+}
+
+.card h3 {
+  margin: 0 0 9px;
+  font-size: 19px;
+}
+
+.card p {
+  margin: 0;
+  color: #c4d5e5;
+  font-size: 14px;
+}
+
+.submenu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.submenu a {
+  display: block;
+  background: #203b57;
+  padding: 16px;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+}
+
+.submenu a:hover { background: #3c6287; }
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #9eb2c7;
+  font-size: 13px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>Familie Wüst</h1>
-<p>Unser gemeinsames digitales Zuhause</p>
+  <h1>Familie Wüst</h1>
+  <p>Unser gemeinsames digitales Zuhause</p>
 </header>
-<div class="menu">
-<a class="card" href="#">🎮 Spiele</a>
-<a class="card" href="#">📅 Termine</a>
-<a class="card" href="#">📸 Familienfotos</a>
-<a class="card" href="#">🌍 Interessantes</a>
-<a class="card" href="#">🔗 Nützliche Links</a>
-<a class="card" href="#">ℹ️ Informationen</a>
-</div>
-<footer>Familienportal Wüst · 2026</footer>
+
+<main>
+
+  <section class="section">
+    <h2>🎮 Spiele</h2>
+    <div class="grid">
+      <a class="card" href="https://jo-wue.github.io/Ameisenbau/" target="_blank">
+        <h3>🐜 Ameisenbau</h3>
+        <p>Unser erstes Computerspiel</p>
+      </a>
+      <div class="card">
+        <h3>🎲 Weitere Spiele</h3>
+        <p>Hier folgen weitere Spiele.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>⚽ Papa Fußball</h2>
+    <div class="submenu">
+      <a href="https://calendar.google.com/calendar/u/0/r/day" target="_blank">
+        📅 FC Kalender
+      </a>
+      <a href="https://auth.veo.co/login.html?uid=Vb8wQ28U9TtA7dPNDS9G0&amp;clientId=IzRQtXQ07V7n8uBtpTHzi&amp;wl=false" target="_blank">
+        🎥 Videoanalysen
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🏛️ Gemeinderat Bammental</h2>
+    <a class="card"
+       href="https://www.bammental.de/verwaltung-gemeinderat/gemeinderat-ratsinformationssystem/ratsinformationssystem"
+       target="_blank">
+      <h3>📋 Ratsinformationssystem</h3>
+      <p>Sitzungen, Vorlagen und Beschlüsse</p>
+    </a>
+  </section>
+
+  <section class="section">
+    <h2>🤾 Handball</h2>
+    <a class="card"
+       href="https://www.bwhv.org/spielbetrieb/ergebnisse/tabellen#/club?ogId=216&amp;cId=922"
+       target="_blank">
+      <h3>🏆 Spielbetrieb und Tabellen</h3>
+      <p>Ergebnisse und Tabellen des Vereins</p>
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  Familienportal Wüst · 2026
+</footer>
+
 </body>
 </html>
