@@ -122,100 +122,198 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
 </main>
 <footer>Familienportal Stand 30.12.2026 </footer>
 
+
 <script>
-/*
- * Nach der Apps-Script-Bereitstellung die URL der Web-App hier einsetzen.
- * Beispiel: https://script.google.com/macros/s/AKfycb.../exec
- */
-const API_URL = 'https://script.google.com/macros/s/AKfycbyEgHuC6xmzqkSLX0g_EkkfOmY2LiQFATyi1TLcIjuX8VyrNzxjDYy8Jc8_pUB0bq7i/exec';
-const PEOPLE = ['D','Joh','Jon','Papa','Mama'];
+const API_URL = 'https://icy-leaf-8e84familienportal-api.reinhardundsabine.workers.dev';
+const PEOPLE = [
+  {id:'Dorothee', label:'D'},
+  {id:'Johannes', label:'Joh'},
+  {id:'Jonathan', label:'Jon'},
+  {id:'Papa', label:'Papa'},
+  {id:'Mama', label:'Mama'}
+];
+const STORAGE_KEY = 'familienportal_password';
 let entries = {};
 
-function localISODate(date){
-  const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');
+function showLogin() {
+  document.querySelector('main').style.display = 'none';
+
+  const panel = document.createElement('div');
+  panel.id = 'loginPanel';
+  panel.style.cssText =
+    'max-width:380px;margin:50px auto;padding:25px;background:#192d44;' +
+    'border-radius:16px;text-align:center;color:white';
+
+  panel.innerHTML = `
+    <h2>Familienportal Anmeldung</h2>
+    <p>Bitte gemeinsames Passwort eingeben.</p>
+    <form id="loginForm">
+      <input id="passwordInput" type="password" placeholder="Passwort"
+        required style="width:100%;padding:12px;border-radius:8px;
+        border:0;margin:10px 0">
+      <button style="padding:12px 20px;border:0;border-radius:8px;
+        background:#416f96;color:white;cursor:pointer">
+        Anmelden
+      </button>
+    </form>
+    <p id="loginStatus"></p>
+  `;
+
+  document.body.insertBefore(panel, document.querySelector('main'));
+
+  document.getElementById('loginForm').onsubmit = async event => {
+    event.preventDefault();
+    const password = document.getElementById('passwordInput').value;
+    const status = document.getElementById('loginStatus');
+    status.textContent = 'Prüfe Passwort …';
+
+    try {
+      const result = await api({action:'login', password});
+      if (!result.ok) throw new Error(result.error || 'Anmeldung fehlgeschlagen.');
+
+      localStorage.setItem(STORAGE_KEY, password);
+      panel.remove();
+      document.querySelector('main').style.display = '';
+      startPortal();
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  };
+}
+
+async function api(data) {
+  const response = await fetch(API_URL, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      ...data,
+      password: data.password || localStorage.getItem(STORAGE_KEY)
+    })
+  });
+
+  const result = await response.json();
+  if (!response.ok || !result.ok) {
+    throw new Error(result.error || 'Serverfehler.');
+  }
+  return result;
+}
+
+function localISODate(date) {
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,'0');
+  const d=String(date.getDate()).padStart(2,'0');
   return `${y}-${m}-${d}`;
 }
-function dateLabel(date){
+
+function dateLabel(date) {
   const weekday=new Intl.DateTimeFormat('de-DE',{weekday:'long'}).format(date);
   const day=String(date.getDate()).padStart(2,'0');
   const month=String(date.getMonth()+1).padStart(2,'0');
   return `${weekday[0].toUpperCase()+weekday.slice(1)}, ${day}.${month}.`;
 }
-function jsonp(params){
-  return new Promise((resolve,reject)=>{
-    if(!API_URL || API_URL.includes('HIER_DIE_')) return reject(new Error('Apps-Script-URL fehlt.'));
-    const callback='familyCallback_'+Date.now()+'_'+Math.floor(Math.random()*100000);
-    const script=document.createElement('script');
-    const timer=setTimeout(()=>{cleanup();reject(new Error('Zeitüberschreitung beim Google-Sheets-Aufruf.'));},15000);
-    function cleanup(){clearTimeout(timer);delete window[callback];script.remove();}
-    window[callback]=(data)=>{cleanup();resolve(data);};
-    script.onerror=()=>{cleanup();reject(new Error('Google Sheets ist nicht erreichbar.'));};
-    const query=new URLSearchParams({...params,callback});
-    script.src=API_URL+'?'+query.toString();
-    document.body.appendChild(script);
-  });
-}
-function renderCalendar(){
+
+function renderCalendar() {
   const table=document.getElementById('mealCalendar');
   let html='<thead><tr><th>Datum</th>';
-  for(const person of PEOPLE) html+=`<th colspan="2" class="person-head">${person}</th>`;
+
+  for(const person of PEOPLE)
+    html+=`<th colspan="2" class="person-head">${person.label}</th>`;
+
   html+='</tr><tr><th></th>';
   for(const person of PEOPLE) html+='<th>M</th><th>A</th>';
   html+='</tr></thead><tbody>';
-  const today=new Date(); today.setHours(12,0,0,0);
-  for(let i=0;i<10;i++){
-    const date=new Date(today);date.setDate(today.getDate()+i);
+
+  const today=new Date();
+  today.setHours(12,0,0,0);
+
+  for(let i=0;i<10;i++) {
+    const date=new Date(today);
+    date.setDate(today.getDate()+i);
     const key=localISODate(date);
     const dayData=entries[key]||{};
-    html+=`<tr class="${i===0?'today':''}"><td>${dateLabel(date)}</td>`;
-    for(const person of PEOPLE){
-      const personData=dayData[person]||{};
-      for(const meal of ['lunch','dinner']){
+
+    html+=`<tr class="${i===0?'today':''}">
+      <td>${dateLabel(date)}</td>`;
+
+    for(const person of PEOPLE) {
+      const personData=dayData[person.id]||{};
+
+      for(const meal of ['lunch','dinner']) {
         const checked=personData[meal]?'checked':'';
         const title=meal==='lunch'?'Mittagessen':'Abendessen';
+
         html+=`<td><input class="mealcheck" type="checkbox" ${checked}
-          aria-label="${person}: ${title} am ${dateLabel(date)}"
-          onchange="saveCheck('${key}','${person}','${meal}',this.checked,this)"></td>`;
+          aria-label="${person.label}: ${title} am ${dateLabel(date)}"
+          onchange="saveCheck('${key}','${person.id}','${meal}',this.checked,this)">
+        </td>`;
       }
     }
     html+='</tr>';
   }
+
   table.innerHTML=html+'</tbody>';
 }
-async function loadCalendar(){
+
+async function loadCalendar() {
   const status=document.getElementById('syncStatus');
   status.textContent='Daten werden geladen …';
-  try{
-    const result=await jsonp({action:'get'});
-    if(!result.ok) throw new Error(result.error||'Laden fehlgeschlagen.');
+
+  try {
+    const result=await api({action:'get'});
     entries=result.entries||{};
     renderCalendar();
     status.textContent='Mit Google Sheets synchronisiert.';
-  }catch(error){
+  } catch(error) {
     status.textContent=error.message;
-    renderCalendar();
   }
 }
-async function saveCheck(date,person,meal,checked,input){
+
+async function saveCheck(date,person,meal,checked,input) {
   input.disabled=true;
   const status=document.getElementById('syncStatus');
   status.textContent='Speichere …';
-  try{
-    const result=await jsonp({action:'save',date,person,meal,checked:String(checked)});
-    if(!result.ok) throw new Error(result.error||'Speichern fehlgeschlagen.');
+
+  try {
+    await api({
+      action:'save',date,person,meal,checked:String(checked)
+    });
+
     if(!entries[date]) entries[date]={};
-    if(!entries[date][person]) entries[date][person]={lunch:false,dinner:false};
+    if(!entries[date][person])
+      entries[date][person]={lunch:false,dinner:false};
+
     entries[date][person][meal]=checked;
-    status.textContent='Gespeichert – andere Geräte sehen die Änderung beim Aktualisieren.';
-  }catch(error){
+    status.textContent='Gespeichert.';
+  } catch(error) {
     input.checked=!checked;
     status.textContent='Nicht gespeichert: '+error.message;
-  }finally{
+  } finally {
     input.disabled=false;
   }
 }
-loadCalendar();
-setInterval(loadCalendar,60000);
+
+function startPortal() {
+  const button=document.createElement('button');
+  button.textContent='Abmelden';
+  button.className='refresh';
+  button.style.margin='10px';
+  button.onclick=()=>{
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  };
+
+  document.querySelector('header').appendChild(button);
+  loadCalendar();
+  setInterval(loadCalendar,60000);
+}
+
+if(localStorage.getItem(STORAGE_KEY)) {
+  document.querySelector('main').style.display='';
+  startPortal();
+} else {
+  showLogin();
+}
 </script>
+
 </body>
 </html>
