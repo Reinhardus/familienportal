@@ -301,35 +301,53 @@ function createShellyControls() {
     'border-radius:14px;color:white;text-align:center';
 
   panel.innerHTML = `
-    <h2>Steckdose Außenbereich</h2>
-    <button id="shellyOn" style="padding:12px 22px;margin:8px;
-      border:0;border-radius:8px;background:#26834a;color:white">
-      Steckdose EIN
-    </button>
-    <button id="shellyOff" style="padding:12px 22px;margin:8px;
-      border:0;border-radius:8px;background:#a33b3b;color:white">
-      Steckdose AUS
-    </button>
-    <p id="shellyStatus">Bereit</p>
+    <h2>Steckdosensteuerung</h2>
+
+    <div style="margin:20px 0">
+      <h3>Steckdose 1 – Außenbereich</h3>
+      <p>Balkongeländerbeleuchtung</p>
+      <button id="shellyOn1">EIN</button>
+      <button id="shellyOff1">AUS</button>
+      <p id="shellyStatus1">Bereit</p>
+    </div>
+
+    <hr style="border-color:#52677d">
+
+    <div style="margin:20px 0">
+      <h3>Steckdose 2 – Weihnachtsbaum</h3>
+      <button id="shellyOn2">EIN</button>
+      <button id="shellyOff2">AUS</button>
+      <p id="shellyStatus2">Bereit</p>
+    </div>
   `;
 
   document.querySelector('main').prepend(panel);
 
-  async function switchShelly(state) {
-    const status = document.getElementById('shellyStatus');
+  async function switchShelly(device, state) {
+    const status = document.getElementById('shellyStatus' + device);
     status.textContent = 'Befehl wird gesendet …';
 
     try {
-      await api({ action: 'shelly', state });
+      await api({
+        action: 'shelly',
+        device: String(device),
+        state
+      });
+
       status.textContent =
-        state === 'on' ? 'Steckdose eingeschaltet.' : 'Steckdose ausgeschaltet.';
+        state === 'on' ? 'Eingeschaltet.' : 'Ausgeschaltet.';
     } catch (error) {
       status.textContent = 'Fehler: ' + error.message;
     }
   }
 
-  document.getElementById('shellyOn').onclick = () => switchShelly('on');
-  document.getElementById('shellyOff').onclick = () => switchShelly('off');
+  [1, 2].forEach(device => {
+    document.getElementById('shellyOn' + device).onclick =
+      () => switchShelly(device, 'on');
+
+    document.getElementById('shellyOff' + device).onclick =
+      () => switchShelly(device, 'off');
+  });
 }
 function startPortal() {
   const button=document.createElement('button');
