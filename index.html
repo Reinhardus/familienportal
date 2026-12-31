@@ -104,11 +104,23 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
     <a class="card" href="https://www.gymnasium-bammental.eu/aktuelles" target="_blank" rel="noopener">🏫 Schule</a>
   </section>
 
-  <section class="area east">
-    <h2>🗂️ Wetter</h2>
-    <a href="https://www.wetterdienst.de/Maps/Wetter-Radar/" target="_blank" rel="noopener">☔ Wetterradar Bammental</a> 
-    <a href="https://www.wetterdienst.de/Deutschlandwetter/Osnabrueck/" target="_blank" rel="noopener">☔ Wetter Osnabrück</a> 
-  </section>
+ <section class="area east" id="weather">
+  <h2>Wetter in Bammental</h2>
+
+  <div class="weather-main">
+    <div id="weatherIcon">⛅</div>
+    <div id="weatherCurrent">Wetterdaten werden geladen …</div>
+  </div>
+
+  <div class="weather-days" id="weatherDays"></div>
+
+  <p id="weatherWarnings">DWD-Warnungen werden geprüft …</p>
+
+  <a href="https://www.dwd.de/DE/wetter/wetter_node.html"
+     target="_blank" rel="noopener">
+    Detaillierte Wettervorhersage beim DWD
+  </a>
+</section>
 
   <section class="area games">
     <div class="hex">
@@ -371,6 +383,86 @@ if(localStorage.getItem(STORAGE_KEY)) {
 } else {
   showLogin();
 }
+</script>
+
+<script>
+async function loadWeather() {
+  const url = "https://api.open-meteo.com/v1/forecast" +
+    "?latitude=49.36&longitude=8.78" +
+    "&current=temperature_2m,weather_code" +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+    "&forecast_days=3&timezone=Europe%2FBerlin";
+
+  const icons = {
+    0:"☀️", 1:"🌤️", 2:"⛅", 3:"☁️",
+    45:"🌫️", 48:"🌫️",
+    51:"🌦️", 53:"🌦️", 55:"🌧️",
+    61:"🌧️", 63:"🌧️", 65:"🌧️",
+    71:"🌨️", 73:"🌨️", 75:"❄️",
+    80:"🌦️", 81:"🌧️", 82:"🌧️",
+    95:"⛈️", 96:"⛈️", 99:"⛈️"
+  };
+
+  const descriptions = {
+    0:"Sonnig", 1:"Überwiegend sonnig",
+    2:"Heiter", 3:"Bewölkt",
+    45:"Nebel", 48:"Nebel",
+    51:"Leichter Nieselregen", 53:"Nieselregen",
+    55:"Starker Nieselregen",
+    61:"Leichter Regen", 63:"Regen", 65:"Starker Regen",
+    71:"Leichter Schneefall", 73:"Schneefall",
+    75:"Starker Schneefall",
+    80:"Regenschauer", 81:"Regenschauer",
+    82:"Starke Regenschauer",
+    95:"Gewitter", 96:"Gewitter", 99:"Starkes Gewitter"
+  };
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Wetterdaten nicht verfügbar");
+    const data = await response.json();
+
+    const code = data.current.weather_code;
+    document.getElementById("weatherIcon").textContent =
+      icons[code] || "🌤️";
+
+    document.getElementById("weatherCurrent").innerHTML =
+      `<strong style="font-size:28px">${Math.round(data.current.temperature_2m)} °C</strong>
+       <div>${descriptions[code] || "Wetter"}</div>`;
+
+    const days = data.daily.time.map((date, i) => {
+      const day = new Date(date + "T12:00:00").toLocaleDateString(
+        "de-DE", { weekday:"short", day:"2-digit", month:"2-digit" }
+      );
+      const weather = data.daily.weather_code[i];
+
+      return `
+        <div class="weather-day">
+          <strong>${day}</strong>
+          <div style="font-size:28px">${icons[weather] || "🌤️"}</div>
+          <div>${descriptions[weather] || "Wetter"}</div>
+          <strong>${Math.round(data.daily.temperature_2m_max[i])}° /
+          ${Math.round(data.daily.temperature_2m_min[i])}°</strong>
+          <div>Regen: ${data.daily.precipitation_probability_max[i] ?? "–"}%</div>
+        </div>`;
+    }).join("");
+
+    document.getElementById("weatherDays").innerHTML = days;
+
+    document.getElementById("weatherWarnings").innerHTML =
+      `<a href="https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html"
+      target="_blank" rel="noopener">Amtliche DWD-Warnungen prüfen</a>`;
+
+  } catch (error) {
+    document.getElementById("weatherCurrent").textContent =
+      "Wetterdaten konnten nicht geladen werden.";
+    document.getElementById("weatherWarnings").textContent =
+      "Bitte später erneut versuchen.";
+  }
+}
+
+loadWeather();
+setInterval(loadWeather, 30 * 60 * 1000);
 </script>
 
 </body>
