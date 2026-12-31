@@ -1,5 +1,55 @@
 <!DOCTYPE html>
 <html lang="de">
+ <style>
+.weather-main {
+  text-align: center;
+  padding: 18px;
+  margin: 12px 0;
+  background: #243d59;
+  border-radius: 12px;
+  color: white;
+}
+
+#weatherIcon {
+  font-size: 55px;
+}
+
+.weather-days {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.weather-day {
+  background: #243d59;
+  color: white;
+  padding: 10px 5px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 13px;
+}
+
+#weatherWarnings {
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+#weatherWarnings a,
+#weather a {
+  color: #8fcaff;
+}
+
+@media (max-width: 500px) {
+  .weather-days {
+    gap: 5px;
+  }
+  .weather-day {
+    font-size: 11px;
+    padding: 8px 3px;
+  }
+}
+</style>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
