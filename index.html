@@ -291,7 +291,46 @@ async function saveCheck(date,person,meal,checked,input) {
     input.disabled=false;
   }
 }
+function createShellyControls() {
+  if (document.getElementById('shellyControls')) return;
 
+  const panel = document.createElement('section');
+  panel.id = 'shellyControls';
+  panel.style.cssText =
+    'margin:20px auto;padding:20px;background:#192d44;' +
+    'border-radius:14px;color:white;text-align:center';
+
+  panel.innerHTML = `
+    <h2>Steckdose Außenbereich</h2>
+    <button id="shellyOn" style="padding:12px 22px;margin:8px;
+      border:0;border-radius:8px;background:#26834a;color:white">
+      Steckdose EIN
+    </button>
+    <button id="shellyOff" style="padding:12px 22px;margin:8px;
+      border:0;border-radius:8px;background:#a33b3b;color:white">
+      Steckdose AUS
+    </button>
+    <p id="shellyStatus">Bereit</p>
+  `;
+
+  document.querySelector('main').prepend(panel);
+
+  async function switchShelly(state) {
+    const status = document.getElementById('shellyStatus');
+    status.textContent = 'Befehl wird gesendet …';
+
+    try {
+      await api({ action: 'shelly', state });
+      status.textContent =
+        state === 'on' ? 'Steckdose eingeschaltet.' : 'Steckdose ausgeschaltet.';
+    } catch (error) {
+      status.textContent = 'Fehler: ' + error.message;
+    }
+  }
+
+  document.getElementById('shellyOn').onclick = () => switchShelly('on');
+  document.getElementById('shellyOff').onclick = () => switchShelly('off');
+}
 function startPortal() {
   const button=document.createElement('button');
   button.textContent='Abmelden';
@@ -303,6 +342,7 @@ function startPortal() {
   };
 
   document.querySelector('header').appendChild(button);
+  createShellyControls();
   loadCalendar();
   setInterval(loadCalendar,60000);
 }
