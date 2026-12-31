@@ -1,59 +1,11 @@
+```html
 <!DOCTYPE html>
 <html lang="de">
- <style>
-.weather-main {
-  text-align: center;
-  padding: 18px;
-  margin: 12px 0;
-  background: #243d59;
-  border-radius: 12px;
-  color: white;
-}
-
-#weatherIcon {
-  font-size: 55px;
-}
-
-.weather-days {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin: 15px 0;
-}
-
-.weather-day {
-  background: #243d59;
-  color: white;
-  padding: 10px 5px;
-  border-radius: 10px;
-  text-align: center;
-  font-size: 13px;
-}
-
-#weatherWarnings {
-  font-size: 13px;
-  margin: 12px 0;
-}
-
-#weatherWarnings a,
-#weather a {
-  color: #8fcaff;
-}
-
-@media (max-width: 500px) {
-  .weather-days {
-    gap: 5px;
-  }
-  .weather-day {
-    font-size: 11px;
-    padding: 8px 3px;
-  }
-}
-</style>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Familienportal Wüst</title>
+
 <style>
 *{box-sizing:border-box}
 :root{--bg:#101d30;--panel:#192d44;--tile:#294663;--line:#52718d;--muted:#c4d5e5}
@@ -67,7 +19,7 @@ main{max-width:1500px;margin:24px auto;padding:0 20px 24px}
 .area h2{margin:0 0 14px;font-size:20px}
 .area p{color:var(--muted)}
 .games{grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:center;min-height:260px;background:transparent;border:0;box-shadow:none;padding:0}
-.hex{width:min(100%,290px);aspect-ratio:1.155;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:linear-gradient(145deg,#2c6088,#173650);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px}
+.hex{width:min(100%,290px);aspect-ratio:1.155;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:linear-gradient(145deg,#2c6088,#173650);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;gap:8px}
 .hex h2{font-size:26px;margin:0 0 12px}
 .hex a{color:white;text-decoration:none;background:#416f96;padding:10px 16px;border-radius:9px}
 .hex a:hover{background:#5686ae}
@@ -78,6 +30,7 @@ main{max-width:1500px;margin:24px auto;padding:0 20px 24px}
 .east{grid-column:3;grid-row:2}
 .south{grid-column:1;grid-row:3}
 .southeast{grid-column:3;grid-row:3}
+.camera{grid-column:2;grid-row:3}
 .card{display:block;padding:16px;border-radius:11px;background:var(--tile);color:white;text-decoration:none;margin:8px 0}
 .card:hover{background:#3c6287}
 .card h3{margin:0 0 6px;font-size:17px}
@@ -95,11 +48,25 @@ main{max-width:1500px;margin:24px auto;padding:0 20px 24px}
 .person-head{font-size:12px}
 .status{font-size:12px;color:#b8cadd;min-height:16px;margin-top:8px}
 .refresh{border:0;border-radius:8px;background:#416f96;color:white;padding:8px 12px;cursor:pointer}
+
+.weather-main{text-align:center;padding:18px;margin:12px 0;background:#243d59;border-radius:12px;color:white}
+#weatherIcon{font-size:55px}
+.weather-days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.weather-day{background:#243d59;color:white;padding:10px 5px;border-radius:10px;text-align:center;font-size:13px}
+#weatherWarnings{font-size:13px;margin:12px 0}
+#weatherWarnings a,#weather a{color:#8fcaff}
+
+.camera-link{display:block;background:#203b57;padding:16px;border-radius:10px;color:white;text-decoration:none;text-align:center}
+.camera-link:hover{background:#3c6287}
+.camera-link strong{display:block;font-size:18px;margin-bottom:8px}
+.camera-link span{font-size:13px;color:#c4d5e5}
+
 footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
+
 @media(max-width:900px){
  .portal{grid-template-columns:1fr 1fr;grid-template-rows:auto}
  .games{grid-column:1/3;grid-row:1;min-height:230px}
- .nw,.north,.ne,.west,.east,.south,.southeast{grid-column:auto;grid-row:auto}
+ .nw,.north,.ne,.west,.east,.south,.southeast,.camera{grid-column:auto;grid-row:auto}
  .calendar-area{grid-column:1/3}
 }
 @media(max-width:560px){
@@ -108,16 +75,21 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
  .games{order:0}
  .calendar-area{order:1}
  .area{padding:16px}
+ .weather-days{gap:5px}
+ .weather-day{font-size:11px;padding:8px 3px}
 }
 </style>
 </head>
+
 <body>
 <header>
   <h1>Familie Wüst</h1>
   <p>Unser gemeinsames digitales Zuhause</p>
 </header>
+
 <main>
 <div class="portal">
+
   <section class="area nw">
     <h2>⚽ Papa Fußball</h2>
     <div class="submenu">
@@ -129,12 +101,13 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
   <section class="area ne">
     <h2>🏛️ Gemeinderat Bammental</h2>
     <a class="card" href="https://www.bammental.de/verwaltung-gemeinderat/gemeinderat-ratsinformationssystem/ratsinformationssystem" target="_blank" rel="noopener">
-      <h3>📋 Ratsinformationssystem</h3><p>Sitzungen, Vorlagen und Beschlüsse</p>
+      <h3>📋 Ratsinformationssystem</h3>
+      <p>Sitzungen, Vorlagen und Beschlüsse</p>
     </a>
   </section>
 
   <section class="area west calendar-area">
-    <h2>🍽️ Wer ist zum Essen zu Hause? / Speichern der Tabelle klappt noch nicht</h2>
+    <h2>🍽️ Wer ist zum Essen zu Hause?</h2>
     <div class="calendar-wrap"><table class="calendar" id="mealCalendar"></table></div>
     <div class="status" id="syncStatus">Kalender wird geladen …</div>
     <button class="refresh" type="button" onclick="loadCalendar()">Aktualisieren</button>
@@ -143,10 +116,10 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
   <section class="area southeast">
     <h2>🤾 Handball</h2>
     <a class="card" href="https://www.bwhv.org/spielbetrieb/ergebnisse/tabellen#/club?ogId=216&amp;cId=922" target="_blank" rel="noopener">
-      <h3>🏆 Spielbetrieb und Tabellen</h3><p>Ergebnisse und Tabellen des Vereins</p>
+      <h3>🏆 Spielbetrieb und Tabellen</h3>
+      <p>Ergebnisse und Tabellen des Vereins</p>
     </a>
   </section>
-
 
   <section class="area south">
     <h2>🏡 Familie</h2>
@@ -154,36 +127,40 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
     <a class="card" href="https://www.gymnasium-bammental.eu/aktuelles" target="_blank" rel="noopener">🏫 Schule</a>
   </section>
 
- <section class="area east" id="weather">
-  <h2>Wetter in Bammental</h2>
+  <section class="area east" id="weather">
+    <h2>Wetter in Bammental</h2>
+    <div class="weather-main">
+      <div id="weatherIcon">⛅</div>
+      <div id="weatherCurrent">Wetterdaten werden geladen …</div>
+    </div>
+    <div class="weather-days" id="weatherDays"></div>
+    <p id="weatherWarnings">DWD-Warnungen werden geprüft …</p>
+    <a href="https://www.dwd.de/DE/wetter/wetter_node.html" target="_blank" rel="noopener">
+      Detaillierte Wettervorhersage beim DWD
+    </a>
+  </section>
 
-  <div class="weather-main">
-    <div id="weatherIcon">⛅</div>
-    <div id="weatherCurrent">Wetterdaten werden geladen …</div>
-  </div>
-
-  <div class="weather-days" id="weatherDays"></div>
-
-  <p id="weatherWarnings">DWD-Warnungen werden geprüft …</p>
-
-  <a href="https://www.dwd.de/DE/wetter/wetter_node.html"
-     target="_blank" rel="noopener">
-    Detaillierte Wettervorhersage beim DWD
-  </a>
-</section>
+  <section class="area camera">
+    <h2>📷 Kamera</h2>
+    <a class="camera-link" href="http://192.168.2.118/video1.mjpg" target="_blank" rel="noopener">
+      <strong>📹 Livebild öffnen</strong>
+      <span>D-Link Kamera – nur im heimischen WLAN erreichbar</span>
+    </a>
+  </section>
 
   <section class="area games">
     <div class="hex">
       <h2>🎮 Spiele</h2>
       <a href="https://jo-wue.github.io/Ameisenbau/" target="_blank" rel="noopener">🐜 Ameisenbau starten</a>
-      <a href="https://reinhardus.github.io/huschhusch/" target="_blank" rel="noopener">📯 Huschhusch</a>  
-      <a href="https://reinhardus.github.io/Nachtschicht/" target="_blank" rel="noopener">🚨 Nachtschicht</a>  
+      <a href="https://reinhardus.github.io/huschhusch/" target="_blank" rel="noopener">📯 Huschhusch</a>
+      <a href="https://reinhardus.github.io/Nachtschicht/" target="_blank" rel="noopener">🚨 Nachtschicht</a>
     </div>
   </section>
+
 </div>
 </main>
-<footer>Familienportal Stand 30.12.2026 </footer>
 
+<footer>Familienportal Stand 30.12.2026</footer>
 
 <script>
 const API_URL = 'https://icy-leaf-8e84familienportal-api.reinhardundsabine.workers.dev';
@@ -199,13 +176,11 @@ let entries = {};
 
 function showLogin() {
   document.querySelector('main').style.display = 'none';
-
   const panel = document.createElement('div');
   panel.id = 'loginPanel';
   panel.style.cssText =
     'max-width:380px;margin:50px auto;padding:25px;background:#192d44;' +
     'border-radius:16px;text-align:center;color:white';
-
   panel.innerHTML = `
     <h2>Familienportal Anmeldung</h2>
     <p>Bitte gemeinsames Passwort eingeben.</p>
@@ -214,13 +189,9 @@ function showLogin() {
         required style="width:100%;padding:12px;border-radius:8px;
         border:0;margin:10px 0">
       <button style="padding:12px 20px;border:0;border-radius:8px;
-        background:#416f96;color:white;cursor:pointer">
-        Anmelden
-      </button>
+        background:#416f96;color:white;cursor:pointer">Anmelden</button>
     </form>
-    <p id="loginStatus"></p>
-  `;
-
+    <p id="loginStatus"></p>`;
   document.body.insertBefore(panel, document.querySelector('main'));
 
   document.getElementById('loginForm').onsubmit = async event => {
@@ -228,11 +199,9 @@ function showLogin() {
     const password = document.getElementById('passwordInput').value;
     const status = document.getElementById('loginStatus');
     status.textContent = 'Prüfe Passwort …';
-
     try {
       const result = await api({action:'login', password});
       if (!result.ok) throw new Error(result.error || 'Anmeldung fehlgeschlagen.');
-
       localStorage.setItem(STORAGE_KEY, password);
       panel.remove();
       document.querySelector('main').style.display = '';
@@ -252,11 +221,8 @@ async function api(data) {
       password: data.password || localStorage.getItem(STORAGE_KEY)
     })
   });
-
   const result = await response.json();
-  if (!response.ok || !result.ok) {
-    throw new Error(result.error || 'Serverfehler.');
-  }
+  if (!response.ok || !result.ok) throw new Error(result.error || 'Serverfehler.');
   return result;
 }
 
@@ -277,10 +243,7 @@ function dateLabel(date) {
 function renderCalendar() {
   const table=document.getElementById('mealCalendar');
   let html='<thead><tr><th>Datum</th>';
-
-  for(const person of PEOPLE)
-    html+=`<th colspan="2" class="person-head">${person.label}</th>`;
-
+  for(const person of PEOPLE) html+=`<th colspan="2" class="person-head">${person.label}</th>`;
   html+='</tr><tr><th></th>';
   for(const person of PEOPLE) html+='<th>M</th><th>A</th>';
   html+='</tr></thead><tbody>';
@@ -293,33 +256,25 @@ function renderCalendar() {
     date.setDate(today.getDate()+i);
     const key=localISODate(date);
     const dayData=entries[key]||{};
-
-    html+=`<tr class="${i===0?'today':''}">
-      <td>${dateLabel(date)}</td>`;
-
+    html+=`<tr class="${i===0?'today':''}"><td>${dateLabel(date)}</td>`;
     for(const person of PEOPLE) {
       const personData=dayData[person.id]||{};
-
       for(const meal of ['lunch','dinner']) {
         const checked=personData[meal]?'checked':'';
         const title=meal==='lunch'?'Mittagessen':'Abendessen';
-
         html+=`<td><input class="mealcheck" type="checkbox" ${checked}
           aria-label="${person.label}: ${title} am ${dateLabel(date)}"
-          onchange="saveCheck('${key}','${person.id}','${meal}',this.checked,this)">
-        </td>`;
+          onchange="saveCheck('${key}','${person.id}','${meal}',this.checked,this)"></td>`;
       }
     }
     html+='</tr>';
   }
-
   table.innerHTML=html+'</tbody>';
 }
 
 async function loadCalendar() {
   const status=document.getElementById('syncStatus');
   status.textContent='Daten werden geladen …';
-
   try {
     const result=await api({action:'get'});
     entries=result.entries||{};
@@ -334,16 +289,10 @@ async function saveCheck(date,person,meal,checked,input) {
   input.disabled=true;
   const status=document.getElementById('syncStatus');
   status.textContent='Speichere …';
-
   try {
-    await api({
-      action:'save',date,person,meal,checked:String(checked)
-    });
-
+    await api({action:'save',date,person,meal,checked:String(checked)});
     if(!entries[date]) entries[date]={};
-    if(!entries[date][person])
-      entries[date][person]={lunch:false,dinner:false};
-
+    if(!entries[date][person]) entries[date][person]={lunch:false,dinner:false};
     entries[date][person][meal]=checked;
     status.textContent='Gespeichert.';
   } catch(error) {
@@ -353,18 +302,16 @@ async function saveCheck(date,person,meal,checked,input) {
     input.disabled=false;
   }
 }
+
 function createShellyControls() {
   if (document.getElementById('shellyControls')) return;
-
   const panel = document.createElement('section');
   panel.id = 'shellyControls';
   panel.style.cssText =
     'margin:20px auto;padding:20px;background:#192d44;' +
     'border-radius:14px;color:white;text-align:center';
-
   panel.innerHTML = `
     <h2>Steckdosensteuerung</h2>
-
     <div style="margin:20px 0">
       <h3>Steckdose 1 – Außenbereich</h3>
       <p>Balkongeländerbeleuchtung</p>
@@ -372,45 +319,32 @@ function createShellyControls() {
       <button id="shellyOff1">AUS</button>
       <p id="shellyStatus1">Bereit</p>
     </div>
-
     <hr style="border-color:#52677d">
-
     <div style="margin:20px 0">
       <h3>Steckdose 2 – Weihnachtsbaum</h3>
       <button id="shellyOn2">EIN</button>
       <button id="shellyOff2">AUS</button>
       <p id="shellyStatus2">Bereit</p>
-    </div>
-  `;
-
+    </div>`;
   document.querySelector('main').prepend(panel);
 
   async function switchShelly(device, state) {
     const status = document.getElementById('shellyStatus' + device);
     status.textContent = 'Befehl wird gesendet …';
-
     try {
-      await api({
-        action: 'shelly',
-        device: String(device),
-        state
-      });
-
-      status.textContent =
-        state === 'on' ? 'Eingeschaltet.' : 'Ausgeschaltet.';
+      await api({action:'shelly',device:String(device),state});
+      status.textContent = state === 'on' ? 'Eingeschaltet.' : 'Ausgeschaltet.';
     } catch (error) {
       status.textContent = 'Fehler: ' + error.message;
     }
   }
 
-  [1, 2].forEach(device => {
-    document.getElementById('shellyOn' + device).onclick =
-      () => switchShelly(device, 'on');
-
-    document.getElementById('shellyOff' + device).onclick =
-      () => switchShelly(device, 'off');
+  [1,2].forEach(device => {
+    document.getElementById('shellyOn' + device).onclick = () => switchShelly(device,'on');
+    document.getElementById('shellyOff' + device).onclick = () => switchShelly(device,'off');
   });
 }
+
 function startPortal() {
   const button=document.createElement('button');
   button.textContent='Abmelden';
@@ -420,7 +354,6 @@ function startPortal() {
     localStorage.removeItem(STORAGE_KEY);
     location.reload();
   };
-
   document.querySelector('header').appendChild(button);
   createShellyControls();
   loadCalendar();
@@ -444,76 +377,57 @@ async function loadWeather() {
     "&forecast_days=3&timezone=Europe%2FBerlin";
 
   const icons = {
-    0:"☀️", 1:"🌤️", 2:"⛅", 3:"☁️",
-    45:"🌫️", 48:"🌫️",
-    51:"🌦️", 53:"🌦️", 55:"🌧️",
-    61:"🌧️", 63:"🌧️", 65:"🌧️",
-    71:"🌨️", 73:"🌨️", 75:"❄️",
-    80:"🌦️", 81:"🌧️", 82:"🌧️",
-    95:"⛈️", 96:"⛈️", 99:"⛈️"
+    0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",
+    51:"🌦️",53:"🌦️",55:"🌧️",61:"🌧️",63:"🌧️",65:"🌧️",
+    71:"🌨️",73:"🌨️",75:"❄️",80:"🌦️",81:"🌧️",82:"🌧️",
+    95:"⛈️",96:"⛈️",99:"⛈️"
   };
-
   const descriptions = {
-    0:"Sonnig", 1:"Überwiegend sonnig",
-    2:"Heiter", 3:"Bewölkt",
-    45:"Nebel", 48:"Nebel",
-    51:"Leichter Nieselregen", 53:"Nieselregen",
-    55:"Starker Nieselregen",
-    61:"Leichter Regen", 63:"Regen", 65:"Starker Regen",
-    71:"Leichter Schneefall", 73:"Schneefall",
-    75:"Starker Schneefall",
-    80:"Regenschauer", 81:"Regenschauer",
-    82:"Starke Regenschauer",
-    95:"Gewitter", 96:"Gewitter", 99:"Starkes Gewitter"
+    0:"Sonnig",1:"Überwiegend sonnig",2:"Heiter",3:"Bewölkt",
+    45:"Nebel",48:"Nebel",51:"Leichter Nieselregen",53:"Nieselregen",
+    55:"Starker Nieselregen",61:"Leichter Regen",63:"Regen",
+    65:"Starker Regen",71:"Leichter Schneefall",73:"Schneefall",
+    75:"Starker Schneefall",80:"Regenschauer",81:"Regenschauer",
+    82:"Starke Regenschauer",95:"Gewitter",96:"Gewitter",99:"Starkes Gewitter"
   };
 
   try {
     const response = await fetch(url);
     if (!response.ok) throw new Error("Wetterdaten nicht verfügbar");
     const data = await response.json();
-
     const code = data.current.weather_code;
-    document.getElementById("weatherIcon").textContent =
-      icons[code] || "🌤️";
-
+    document.getElementById("weatherIcon").textContent=icons[code]||"🌤️";
     document.getElementById("weatherCurrent").innerHTML =
       `<strong style="font-size:28px">${Math.round(data.current.temperature_2m)} °C</strong>
-       <div>${descriptions[code] || "Wetter"}</div>`;
+       <div>${descriptions[code]||"Wetter"}</div>`;
 
-    const days = data.daily.time.map((date, i) => {
-      const day = new Date(date + "T12:00:00").toLocaleDateString(
-        "de-DE", { weekday:"short", day:"2-digit", month:"2-digit" }
+    const days = data.daily.time.map((date,i) => {
+      const day = new Date(date+"T12:00:00").toLocaleDateString(
+        "de-DE",{weekday:"short",day:"2-digit",month:"2-digit"}
       );
-      const weather = data.daily.weather_code[i];
-
-      return `
-        <div class="weather-day">
-          <strong>${day}</strong>
-          <div style="font-size:28px">${icons[weather] || "🌤️"}</div>
-          <div>${descriptions[weather] || "Wetter"}</div>
-          <strong>${Math.round(data.daily.temperature_2m_max[i])}° /
-          ${Math.round(data.daily.temperature_2m_min[i])}°</strong>
-          <div>Regen: ${data.daily.precipitation_probability_max[i] ?? "–"}%</div>
-        </div>`;
+      const weather=data.daily.weather_code[i];
+      return `<div class="weather-day">
+        <strong>${day}</strong>
+        <div style="font-size:28px">${icons[weather]||"🌤️"}</div>
+        <div>${descriptions[weather]||"Wetter"}</div>
+        <strong>${Math.round(data.daily.temperature_2m_max[i])}° /
+        ${Math.round(data.daily.temperature_2m_min[i])}°</strong>
+        <div>Regen: ${data.daily.precipitation_probability_max[i]??"–"}%</div>
+      </div>`;
     }).join("");
 
-    document.getElementById("weatherDays").innerHTML = days;
-
+    document.getElementById("weatherDays").innerHTML=days;
     document.getElementById("weatherWarnings").innerHTML =
       `<a href="https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html"
       target="_blank" rel="noopener">Amtliche DWD-Warnungen prüfen</a>`;
-
-  } catch (error) {
-    document.getElementById("weatherCurrent").textContent =
-      "Wetterdaten konnten nicht geladen werden.";
-    document.getElementById("weatherWarnings").textContent =
-      "Bitte später erneut versuchen.";
+  } catch(error) {
+    document.getElementById("weatherCurrent").textContent="Wetterdaten konnten nicht geladen werden.";
+    document.getElementById("weatherWarnings").textContent="Bitte später erneut versuchen.";
   }
 }
 
 loadWeather();
-setInterval(loadWeather, 30 * 60 * 1000);
+setInterval(loadWeather,30*60*1000);
 </script>
-
 </body>
 </html>
