@@ -8,29 +8,17 @@
 
 <style>
 *{box-sizing:border-box}
-:root{--bg:#101d30;--panel:#192d44;--tile:#294663;--line:#52718d;--muted:#c4d5e5}
+:root{--bg:#101d30;--panel:#192d44;--tile:#294663;--muted:#c4d5e5}
 body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#fff}
 header{text-align:center;padding:34px 20px 20px;background:linear-gradient(135deg,#173b5b,#10243a)}
 header h1{font-size:clamp(28px,4vw,38px);margin:0 0 8px}
 header p{margin:0;color:#c3d3e2}
 main{max-width:1500px;margin:24px auto;padding:0 20px 24px}
-.portal{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto;gap:18px;align-items:stretch}
+.portal{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:18px;align-items:start}
+.column{display:flex;flex-direction:column;gap:18px;min-width:0}
 .area{background:var(--panel);border:1px solid #29445f;border-radius:16px;padding:20px;min-width:0;box-shadow:0 8px 24px #07111e33}
 .area h2{margin:0 0 14px;font-size:20px}
 .area p{color:var(--muted)}
-.games{grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:center;min-height:260px;background:transparent;border:0;box-shadow:none;padding:0}
-.hex{width:min(100%,290px);aspect-ratio:1.155;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:linear-gradient(145deg,#2c6088,#173650);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;gap:8px}
-.hex h2{font-size:26px;margin:0 0 12px}
-.hex a{color:white;text-decoration:none;background:#416f96;padding:10px 16px;border-radius:9px}
-.hex a:hover{background:#5686ae}
-.north{grid-column:2;grid-row:1}
-.nw{grid-column:1;grid-row:1}
-.ne{grid-column:3;grid-row:1}
-.west{grid-column:1;grid-row:2}
-.east{grid-column:3;grid-row:2}
-.south{grid-column:1;grid-row:3}
-.southeast{grid-column:3;grid-row:3}
-.camera{grid-column:2;grid-row:3}
 .card{display:block;padding:16px;border-radius:11px;background:var(--tile);color:white;text-decoration:none;margin:8px 0}
 .card:hover{background:#3c6287}
 .card h3{margin:0 0 6px;font-size:17px}
@@ -38,42 +26,34 @@ main{max-width:1500px;margin:24px auto;padding:0 20px 24px}
 .submenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .submenu a{background:#203b57;padding:13px;border-radius:10px;color:white;text-decoration:none}
 .submenu a:hover{background:#3c6287}
-.calendar-wrap{overflow-x:auto}
-.calendar{border-collapse:separate;border-spacing:4px;width:100%;min-width:650px;font-size:13px}
-.calendar th,.calendar td{padding:7px 5px;text-align:center;background:#203b57;border-radius:6px}
-.calendar th{color:#dce9f5;font-weight:600}
-.calendar th:first-child,.calendar td:first-child{text-align:left;min-width:105px}
-.calendar tr.today td{outline:1px solid #80b7e5;background:#294663}
-.mealcheck{width:18px;height:18px;accent-color:#69b5e8;cursor:pointer}
-.person-head{font-size:12px}
-.status{font-size:12px;color:#b8cadd;min-height:16px;margin-top:8px}
-.refresh{border:0;border-radius:8px;background:#416f96;color:white;padding:8px 12px;cursor:pointer}
-
+.shelly-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;background:var(--panel);border:1px solid #29445f;border-radius:12px}
+.shelly-title{font-size:13px;font-weight:bold;color:var(--muted)}
+.shelly-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.shelly-label{font-size:12px}
+.shelly-controls button{border:0;border-radius:6px;background:#416f96;color:white;padding:5px 9px;font-size:11px;cursor:pointer}
+.shelly-controls button:hover{background:#5686ae}
+.shelly-status{font-size:10px;color:#b8cadd;min-width:28px}
 .weather-main{text-align:center;padding:18px;margin:12px 0;background:#243d59;border-radius:12px;color:white}
 #weatherIcon{font-size:55px}
 .weather-days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
 .weather-day{background:#243d59;color:white;padding:10px 5px;border-radius:10px;text-align:center;font-size:13px}
 #weatherWarnings{font-size:13px;margin:12px 0}
 #weatherWarnings a,#weather a{color:#8fcaff}
-
-.camera-link{display:block;background:#203b57;padding:16px;border-radius:10px;color:white;text-decoration:none;text-align:center}
-.camera-link:hover{background:#3c6287}
-.camera-link strong{display:block;font-size:18px;margin-bottom:8px}
-.camera-link span{font-size:13px;color:#c4d5e5}
-
+.camera img{display:block;width:100%;border-radius:8px}
+.refresh{border:0;border-radius:8px;background:#416f96;color:white;padding:8px 12px;cursor:pointer}
 footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
-
 @media(max-width:900px){
- .portal{grid-template-columns:1fr 1fr;grid-template-rows:auto}
- .games{grid-column:1/3;grid-row:1;min-height:230px}
- .nw,.north,.ne,.west,.east,.south,.southeast,.camera{grid-column:auto;grid-row:auto}
- .calendar-area{grid-column:1/3}
+ .portal{grid-template-columns:1fr 1fr}
+ .left-column{grid-column:1;grid-row:1}
+ .right-column{grid-column:2;grid-row:1}
+ .center-column{grid-column:1/-1;grid-row:2}
 }
 @media(max-width:560px){
  main{padding:0 12px}
  .portal{display:flex;flex-direction:column}
- .games{order:0}
- .calendar-area{order:1}
+ .center-column{order:1;width:100%}
+ .left-column{order:2;width:100%}
+ .right-column{order:3;width:100%}
  .area{padding:16px}
  .weather-days{gap:5px}
  .weather-day{font-size:11px;padding:8px 3px}
@@ -89,79 +69,76 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
 
 <main>
 <div class="portal">
+  <div class="column left-column">
+    <section class="area">
+      <h2>⚽ Papa – Fußball</h2>
+      <div class="submenu">
+        <a href="https://calendar.google.com/calendar/u/0/r/day" target="_blank" rel="noopener">📅 FC Kalender</a>
+        <a href="https://auth.veo.co/login.html?uid=Vb8wQ28U9TtA7dPNDS9G0&amp;clientId=IzRQtXQ07V7n8uBtpTHzi&amp;wl=false" target="_blank" rel="noopener">🎥 Videoanalysen</a>
+      </div>
+    </section>
+    <section class="area">
+      <h2>🏛️ Gemeinderat Bammental</h2>
+      <a class="card" href="https://www.bammental.de/verwaltung-gemeinderat/gemeinderat-ratsinformationssystem/ratsinformationssystem" target="_blank" rel="noopener">
+        <h3>📋 Ratsinformationssystem</h3><p>Sitzungen, Vorlagen und Beschlüsse</p>
+      </a>
+    </section>
+    <section class="area">
+      <h2>🏡 Familie</h2>
+      <a class="card" href="https://www.visitvillach.at/de/treffen-am-ossiacher-see/info/eddy-rafting-austria.html#address" target="_blank" rel="noopener">🏔️ Urlaubsinfos</a>
+      <a class="card" href="https://www.gymnasium-bammental.eu/aktuelles" target="_blank" rel="noopener">🏫 Schule</a>
+    </section>
+  </div>
 
-  <section class="area nw">
-    <h2>⚽ Papa Fußball</h2>
-    <div class="submenu">
-      <a href="https://calendar.google.com/calendar/u/0/r/day" target="_blank" rel="noopener">📅 FC Kalender</a>
-      <a href="https://auth.veo.co/login.html?uid=Vb8wQ28U9TtA7dPNDS9G0&amp;clientId=IzRQtXQ07V7n8uBtpTHzi&amp;wl=false" target="_blank" rel="noopener">🎥 Videoanalysen</a>
-    </div>
-  </section>
-
-  <section class="area ne">
-    <h2>🏛️ Gemeinderat Bammental</h2>
-    <a class="card" href="https://www.bammental.de/verwaltung-gemeinderat/gemeinderat-ratsinformationssystem/ratsinformationssystem" target="_blank" rel="noopener">
-      <h3>📋 Ratsinformationssystem</h3>
-      <p>Sitzungen, Vorlagen und Beschlüsse</p>
-    </a>
-  </section>
-
-  <section class="area west calendar-area">
-    <h2>🍽️ Wer ist zum Essen zu Hause?</h2>
-    <div class="calendar-wrap"><table class="calendar" id="mealCalendar"></table></div>
-    <div class="status" id="syncStatus">Kalender wird geladen …</div>
-    <button class="refresh" type="button" onclick="loadCalendar()">Aktualisieren</button>
-  </section>
-
-  <section class="area southeast">
-    <h2>🤾 Handball</h2>
-    <a class="card" href="https://www.bwhv.org/spielbetrieb/ergebnisse/tabellen#/club?ogId=216&amp;cId=922" target="_blank" rel="noopener">
-      <h3>🏆 Spielbetrieb und Tabellen</h3>
-      <p>Ergebnisse und Tabellen des Vereins</p>
-    </a>
-  </section>
-
-  <section class="area south">
-    <h2>🏡 Familie</h2>
-    <a class="card" href="https://www.visitvillach.at/de/treffen-am-ossiacher-see/info/eddy-rafting-austria.html#address" target="_blank" rel="noopener">🏔️ Urlaubsinfos</a>
-    <a class="card" href="https://www.gymnasium-bammental.eu/aktuelles" target="_blank" rel="noopener">🏫 Schule</a>
-  </section>
-
-  <section class="area east" id="weather">
-    <h2>Wetter in Bammental</h2>
-    <div class="weather-main">
-      <div id="weatherIcon">⛅</div>
-      <div id="weatherCurrent">Wetterdaten werden geladen …</div>
-    </div>
-    <div class="weather-days" id="weatherDays"></div>
-    <p id="weatherWarnings">DWD-Warnungen werden geprüft …</p>
-    <a href="https://www.dwd.de/DE/wetter/wetter_node.html" target="_blank" rel="noopener">
-      Detaillierte Wettervorhersage beim DWD
-    </a>
-  </section>
-
-<section class="area camera">
-  <h2>📷 Kamera</h2>
-  <img
-    src="https://mac-mini-von-reinhard.taildf63f0.ts.net/video1.mjpg"
-    alt="Kamera Bammental – Livebild"
-    style="width:100%; border-radius:8px;"
-  >
-  <a href="https://mac-mini-von-reinhard.taildf63f0.ts.net/video1.mjpg" target="_blank">
-    Livebild separat öffnen
-  </a>
-</section>
-  </section>
-
-  <section class="area games">
-    <div class="hex">
+  <div class="column center-column">
+    <section class="area games">
       <h2>🎮 Spiele</h2>
-      <a href="https://jo-wue.github.io/Ameisenbau/" target="_blank" rel="noopener">🐜 Ameisenbau starten</a>
-      <a href="https://reinhardus.github.io/huschhusch/" target="_blank" rel="noopener">📯 Huschhusch</a>
-      <a href="https://reinhardus.github.io/Nachtschicht/" target="_blank" rel="noopener">🚨 Nachtschicht</a>
-    </div>
-  </section>
+      <a class="card" href="https://jo-wue.github.io/Ameisenbau/" target="_blank" rel="noopener">🐜 Ameisenbau starten</a>
+      <a class="card" href="https://reinhardus.github.io/huschhusch/" target="_blank" rel="noopener">📯 Huschhusch</a>
+      <a class="card" href="https://reinhardus.github.io/Nachtschicht/" target="_blank" rel="noopener">🚨 Nachtschicht</a>
+    </section>
 
+    <section id="shellyControls" class="shelly-controls" aria-label="Steckdosensteuerung">
+      <span class="shelly-title">Steckdosen</span>
+      <div class="shelly-group">
+        <span class="shelly-label">Außenlicht</span>
+        <button id="shellyOn1" type="button">Ein</button><button id="shellyOff1" type="button">Aus</button>
+        <span class="shelly-status" id="shellyStatus1">Bereit</span>
+      </div>
+      <div class="shelly-group">
+        <span class="shelly-label">Weihnachtsbaum</span>
+        <button id="shellyOn2" type="button">Ein</button><button id="shellyOff2" type="button">Aus</button>
+        <span class="shelly-status" id="shellyStatus2">Bereit</span>
+      </div>
+    </section>
+
+    <section class="area camera">
+      <h2>📷 Kamera</h2>
+      <img src="https://mac-mini-von-reinhard.taildf63f0.ts.net/video1.mjpg"
+           alt="Kamera Bammental – Livebild">
+      <a href="https://mac-mini-von-reinhard.taildf63f0.ts.net/video1.mjpg" target="_blank" rel="noopener">Livebild separat öffnen</a>
+    </section>
+
+    <section class="area" id="weather">
+      <h2>Wetter in Bammental</h2>
+      <div class="weather-main">
+        <div id="weatherIcon">⛅</div>
+        <div id="weatherCurrent">Wetterdaten werden geladen …</div>
+      </div>
+      <div class="weather-days" id="weatherDays"></div>
+      <p id="weatherWarnings">DWD-Warnungen werden geprüft …</p>
+      <a href="https://www.dwd.de/DE/wetter/wetter_node.html" target="_blank" rel="noopener">Detaillierte Wettervorhersage beim DWD</a>
+    </section>
+  </div>
+
+  <div class="column right-column">
+    <section class="area">
+      <h2>🤾 Mama – Handball</h2>
+      <a class="card" href="https://www.bwhv.org/spielbetrieb/ergebnisse/tabellen#/club?ogId=216&amp;cId=922" target="_blank" rel="noopener">
+        <h3>🏆 Spielbetrieb und Tabellen</h3><p>Ergebnisse und Tabellen des Vereins</p>
+      </a>
+    </section>
+  </div>
 </div>
 </main>
 
@@ -169,15 +146,7 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
 
 <script>
 const API_URL = 'https://icy-leaf-8e84familienportal-api.reinhardundsabine.workers.dev';
-const PEOPLE = [
-  {id:'Dorothee', label:'D'},
-  {id:'Johannes', label:'Joh'},
-  {id:'Jonathan', label:'Jon'},
-  {id:'Papa', label:'Papa'},
-  {id:'Mama', label:'Mama'}
-];
 const STORAGE_KEY = 'familienportal_password';
-let entries = {};
 
 function showLogin() {
   document.querySelector('main').style.display = 'none';
@@ -191,10 +160,8 @@ function showLogin() {
     <p>Bitte gemeinsames Passwort eingeben.</p>
     <form id="loginForm">
       <input id="passwordInput" type="password" placeholder="Passwort"
-        required style="width:100%;padding:12px;border-radius:8px;
-        border:0;margin:10px 0">
-      <button style="padding:12px 20px;border:0;border-radius:8px;
-        background:#416f96;color:white;cursor:pointer">Anmelden</button>
+        required style="width:100%;padding:12px;border-radius:8px;border:0;margin:10px 0">
+      <button style="padding:12px 20px;border:0;border-radius:8px;background:#416f96;color:white;cursor:pointer">Anmelden</button>
     </form>
     <p id="loginStatus"></p>`;
   document.body.insertBefore(panel, document.querySelector('main'));
@@ -221,129 +188,26 @@ async function api(data) {
   const response = await fetch(API_URL, {
     method:'POST',
     headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({
-      ...data,
-      password: data.password || localStorage.getItem(STORAGE_KEY)
-    })
+    body:JSON.stringify({...data,password:data.password || localStorage.getItem(STORAGE_KEY)})
   });
   const result = await response.json();
   if (!response.ok || !result.ok) throw new Error(result.error || 'Serverfehler.');
   return result;
 }
 
-function localISODate(date) {
-  const y=date.getFullYear();
-  const m=String(date.getMonth()+1).padStart(2,'0');
-  const d=String(date.getDate()).padStart(2,'0');
-  return `${y}-${m}-${d}`;
-}
-
-function dateLabel(date) {
-  const weekday=new Intl.DateTimeFormat('de-DE',{weekday:'long'}).format(date);
-  const day=String(date.getDate()).padStart(2,'0');
-  const month=String(date.getMonth()+1).padStart(2,'0');
-  return `${weekday[0].toUpperCase()+weekday.slice(1)}, ${day}.${month}.`;
-}
-
-function renderCalendar() {
-  const table=document.getElementById('mealCalendar');
-  let html='<thead><tr><th>Datum</th>';
-  for(const person of PEOPLE) html+=`<th colspan="2" class="person-head">${person.label}</th>`;
-  html+='</tr><tr><th></th>';
-  for(const person of PEOPLE) html+='<th>M</th><th>A</th>';
-  html+='</tr></thead><tbody>';
-
-  const today=new Date();
-  today.setHours(12,0,0,0);
-
-  for(let i=0;i<10;i++) {
-    const date=new Date(today);
-    date.setDate(today.getDate()+i);
-    const key=localISODate(date);
-    const dayData=entries[key]||{};
-    html+=`<tr class="${i===0?'today':''}"><td>${dateLabel(date)}</td>`;
-    for(const person of PEOPLE) {
-      const personData=dayData[person.id]||{};
-      for(const meal of ['lunch','dinner']) {
-        const checked=personData[meal]?'checked':'';
-        const title=meal==='lunch'?'Mittagessen':'Abendessen';
-        html+=`<td><input class="mealcheck" type="checkbox" ${checked}
-          aria-label="${person.label}: ${title} am ${dateLabel(date)}"
-          onchange="saveCheck('${key}','${person.id}','${meal}',this.checked,this)"></td>`;
-      }
-    }
-    html+='</tr>';
-  }
-  table.innerHTML=html+'</tbody>';
-}
-
-async function loadCalendar() {
-  const status=document.getElementById('syncStatus');
-  status.textContent='Daten werden geladen …';
-  try {
-    const result=await api({action:'get'});
-    entries=result.entries||{};
-    renderCalendar();
-    status.textContent='Mit Google Sheets synchronisiert.';
-  } catch(error) {
-    status.textContent=error.message;
-  }
-}
-
-async function saveCheck(date,person,meal,checked,input) {
-  input.disabled=true;
-  const status=document.getElementById('syncStatus');
-  status.textContent='Speichere …';
-  try {
-    await api({action:'save',date,person,meal,checked:String(checked)});
-    if(!entries[date]) entries[date]={};
-    if(!entries[date][person]) entries[date][person]={lunch:false,dinner:false};
-    entries[date][person][meal]=checked;
-    status.textContent='Gespeichert.';
-  } catch(error) {
-    input.checked=!checked;
-    status.textContent='Nicht gespeichert: '+error.message;
-  } finally {
-    input.disabled=false;
-  }
-}
-
 function createShellyControls() {
-  if (document.getElementById('shellyControls')) return;
-  const panel = document.createElement('section');
-  panel.id = 'shellyControls';
-  panel.style.cssText =
-    'margin:20px auto;padding:20px;background:#192d44;' +
-    'border-radius:14px;color:white;text-align:center';
-  panel.innerHTML = `
-    <h2>Steckdosensteuerung</h2>
-    <div style="margin:20px 0">
-      <h3>Steckdose 1 – Außenbereich</h3>
-      <p>Balkongeländerbeleuchtung</p>
-      <button id="shellyOn1">EIN</button>
-      <button id="shellyOff1">AUS</button>
-      <p id="shellyStatus1">Bereit</p>
-    </div>
-    <hr style="border-color:#52677d">
-    <div style="margin:20px 0">
-      <h3>Steckdose 2 – Weihnachtsbaum</h3>
-      <button id="shellyOn2">EIN</button>
-      <button id="shellyOff2">AUS</button>
-      <p id="shellyStatus2">Bereit</p>
-    </div>`;
-  document.querySelector('main').prepend(panel);
-
   async function switchShelly(device, state) {
     const status = document.getElementById('shellyStatus' + device);
-    status.textContent = 'Befehl wird gesendet …';
+    status.textContent = '…';
     try {
       await api({action:'shelly',device:String(device),state});
-      status.textContent = state === 'on' ? 'Eingeschaltet.' : 'Ausgeschaltet.';
+      status.textContent = state === 'on' ? 'Ein' : 'Aus';
+      status.title = '';
     } catch (error) {
-      status.textContent = 'Fehler: ' + error.message;
+      status.textContent = 'Fehler';
+      status.title = error.message;
     }
   }
-
   [1,2].forEach(device => {
     document.getElementById('shellyOn' + device).onclick = () => switchShelly(device,'on');
     document.getElementById('shellyOff' + device).onclick = () => switchShelly(device,'off');
@@ -351,18 +215,15 @@ function createShellyControls() {
 }
 
 function startPortal() {
+  if (document.getElementById('logoutButton')) return;
   const button=document.createElement('button');
+  button.id='logoutButton';
   button.textContent='Abmelden';
   button.className='refresh';
   button.style.margin='10px';
-  button.onclick=()=>{
-    localStorage.removeItem(STORAGE_KEY);
-    location.reload();
-  };
+  button.onclick=()=>{localStorage.removeItem(STORAGE_KEY);location.reload();};
   document.querySelector('header').appendChild(button);
   createShellyControls();
-  loadCalendar();
-  setInterval(loadCalendar,60000);
 }
 
 if(localStorage.getItem(STORAGE_KEY)) {
