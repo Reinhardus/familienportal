@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -40,8 +39,11 @@ main{max-width:1500px;margin:24px auto;padding:0 20px 24px}
 .weather-station{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0;padding:12px;background:#243d59;border-radius:10px;font-size:13px}
 .stocks-note,.stocks-footnote{font-size:12px;color:var(--muted)}
 .stock-item{padding:12px 0;border-top:1px solid #36516b}
-.stock-heading{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px;margin-bottom:8px}
-.stock-heading span{color:var(--muted);font-size:12px;text-align:right}
+.stock-toggle{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:baseline;text-align:left;font-size:13px;margin:0;padding:12px 0;border:0;background:transparent;color:#fff;cursor:pointer}
+.stock-toggle:hover strong{text-decoration:underline}
+.stock-toggle span{color:var(--muted);font-size:12px;text-align:right}
+.stock-chart{display:none;height:230px;width:100%;overflow:hidden}
+.stock-chart.open{display:block}
 .tradingview-widget-container{height:230px;width:100%;overflow:hidden}
 .tradingview-chart{height:100%;width:100%}
 .weather-main{text-align:center;padding:18px;margin:12px 0;background:#243d59;border-radius:12px;color:white}
@@ -70,8 +72,8 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
  .weather-day{font-size:11px;padding:8px 3px}
  .device-row{grid-template-columns:1fr auto;}
  .device-status{grid-column:1/-1;text-align:left;}
- .stock-heading{align-items:flex-start;flex-direction:column;gap:3px}
- .tradingview-widget-container{height:210px}
+ .stock-toggle{align-items:flex-start;flex-direction:column;gap:3px}
+ .stock-chart{height:210px}
 }
 </style>
 </head>
@@ -98,6 +100,12 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
         <h3>📋 Ratsinformationssystem</h3><p>Sitzungen, Vorlagen und Beschlüsse</p>
       </a>
     </section>
+    <section class="area games">
+      <h2>🎮 Spiele</h2>
+      <a class="card" href="https://jo-wue.github.io/Ameisenbau/" target="_blank" rel="noopener">🐜 Ameisenbau starten</a>
+      <a class="card" href="https://reinhardus.github.io/huschhusch/" target="_blank" rel="noopener">📯 Huschhusch</a>
+      <a class="card" href="https://reinhardus.github.io/Nachtschicht/" target="_blank" rel="noopener">🚨 Nachtschicht</a>
+    </section>
     <section class="area">
       <h2>🏡 Familie</h2>
       <a class="card" href="https://www.visitvillach.at/de/treffen-am-ossiacher-see/info/eddy-rafting-austria.html#address" target="_blank" rel="noopener">🏔️ Urlaubsinfos</a>
@@ -106,12 +114,7 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
   </div>
 
   <div class="column center-column">
-    <section class="area games">
-      <h2>🎮 Spiele</h2>
-      <a class="card" href="https://jo-wue.github.io/Ameisenbau/" target="_blank" rel="noopener">🐜 Ameisenbau starten</a>
-      <a class="card" href="https://reinhardus.github.io/huschhusch/" target="_blank" rel="noopener">📯 Huschhusch</a>
-      <a class="card" href="https://reinhardus.github.io/Nachtschicht/" target="_blank" rel="noopener">🚨 Nachtschicht</a>
-    </section>
+
 
     <section id="shellyControls" class="area device-panel" aria-label="Haussteuerung">
       <h2>Steckdosen</h2>
@@ -171,28 +174,22 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
       <h2>Aktienkurse</h2>
       <p class="stocks-note">Ein-Jahres-Ansicht · Xetra · Wochenverlauf</p>
       <div class="stock-item">
-        <div class="stock-heading"><strong>MTU Aero Engines</strong><span>MTX · 327,60 € · −7,80 %</span></div>
-        <div class="tradingview-widget-container"><div id="chart-mtu" class="tradingview-widget-container__widget tradingview-chart"></div>
-          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-          {"autosize":true,"symbol":"XETR:MTX","interval":"W","timezone":"Europe/Berlin","theme":"dark","style":"1","locale":"de_DE","allow_symbol_change":false,"hide_top_toolbar":true,"hide_legend":true,"save_image":false,"calendar":false,"hide_volume":true,"range":"12M","support_host":"https://www.tradingview.com"}
-          </script>
-        </div>
+        <button class="stock-toggle" type="button" aria-expanded="false" aria-controls="chart-mtu">
+          <strong>MTU Aero Engines</strong><span>MTX · 327,60 € · −7,80 %</span>
+        </button>
+        <div id="chart-mtu" class="stock-chart" data-symbol="XETR:MTX" aria-hidden="true"></div>
       </div>
       <div class="stock-item">
-        <div class="stock-heading"><strong>SAP</strong><span>SAP · 195,50 € · −4,57 %</span></div>
-        <div class="tradingview-widget-container"><div id="chart-sap" class="tradingview-widget-container__widget tradingview-chart"></div>
-          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-          {"autosize":true,"symbol":"XETR:SAP","interval":"W","timezone":"Europe/Berlin","theme":"dark","style":"1","locale":"de_DE","allow_symbol_change":false,"hide_top_toolbar":true,"hide_legend":true,"save_image":false,"calendar":false,"hide_volume":true,"range":"12M","support_host":"https://www.tradingview.com"}
-          </script>
-        </div>
+        <button class="stock-toggle" type="button" aria-expanded="false" aria-controls="chart-sap">
+          <strong>SAP</strong><span>SAP · 195,50 € · −4,57 %</span>
+        </button>
+        <div id="chart-sap" class="stock-chart" data-symbol="XETR:SAP" aria-hidden="true"></div>
       </div>
       <div class="stock-item">
-        <div class="stock-heading"><strong>Lufthansa</strong><span>LHA · 8,98 € · +6,78 %</span></div>
-        <div class="tradingview-widget-container"><div id="chart-lha" class="tradingview-widget-container__widget tradingview-chart"></div>
-          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-          {"autosize":true,"symbol":"XETR:LHA","interval":"W","timezone":"Europe/Berlin","theme":"dark","style":"1","locale":"de_DE","allow_symbol_change":false,"hide_top_toolbar":true,"hide_legend":true,"save_image":false,"calendar":false,"hide_volume":true,"range":"12M","support_host":"https://www.tradingview.com"}
-          </script>
-        </div>
+        <button class="stock-toggle" type="button" aria-expanded="false" aria-controls="chart-lha">
+          <strong>Lufthansa</strong><span>LHA · 8,98 € · +6,78 %</span>
+        </button>
+        <div id="chart-lha" class="stock-chart" data-symbol="XETR:LHA" aria-hidden="true"></div>
       </div>
       <p class="stocks-footnote">Letzte verfügbare Schlusskurse: 30.12.2026. Kursdaten im Chart können zeitverzögert sein.</p>
     </section>
@@ -299,6 +296,35 @@ function startPortal() {
   button.onclick=()=>{localStorage.removeItem(STORAGE_KEY);location.reload();};
   document.querySelector('header').appendChild(button);
   createShellyControls();
+  document.querySelectorAll('.stock-toggle').forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const chart = document.getElementById(toggle.getAttribute('aria-controls'));
+      const opening = !chart.classList.contains('open');
+      chart.classList.toggle('open', opening);
+      chart.setAttribute('aria-hidden', String(!opening));
+      toggle.setAttribute('aria-expanded', String(opening));
+      if (opening && !chart.dataset.loaded) {
+        const widget = document.createElement('div');
+        widget.className = 'tradingview-widget-container__widget';
+        widget.style.height = '100%';
+        chart.appendChild(widget);
+        const config = {
+          autosize:true, symbol:chart.dataset.symbol, interval:'W',
+          timezone:'Europe/Berlin', theme:'dark', style:'1', locale:'de_DE',
+          allow_symbol_change:false, hide_top_toolbar:true, hide_legend:true,
+          save_image:false, calendar:false, hide_volume:true, range:'12M',
+          support_host:'https://www.tradingview.com'
+        };
+        const script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+        script.async = true;
+        script.textContent = JSON.stringify(config);
+        chart.appendChild(script);
+        chart.dataset.loaded = 'true';
+      }
+    });
+  });
 }
 
 if(localStorage.getItem(STORAGE_KEY)) {
