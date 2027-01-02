@@ -177,7 +177,7 @@ function showLogin() {
       localStorage.setItem(STORAGE_KEY, password);
       panel.remove();
       document.querySelector('main').style.display = '';
-      startPortal();
+      startPortal()
     } catch (error) {
       status.textContent = error.message;
     }
@@ -213,7 +213,50 @@ function createShellyControls() {
     document.getElementById('shellyOff' + device).onclick = () => switchShelly(device,'off');
   });
 }
+function createGarageControls() {
+  if (document.getElementById('garageControls')) return;
 
+  const panel = document.createElement('section');
+  panel.id = 'garageControls';
+  panel.className = 'area';
+  panel.style.marginTop = '18px';
+
+  panel.innerHTML = `
+    <h2>🚗 Garagentor</h2>
+    <p>Meross Garagentorsteuerung</p>
+    <button class="refresh" id="garageOpen">Tor öffnen</button>
+    <button class="refresh" id="garageClose">Tor schließen</button>
+    <div class="status" id="garageStatus">Bereit</div>
+  `;
+
+  document.querySelector('main').append(panel);
+
+  async function controlGarage(state) {
+    const question = state === 'open'
+      ? 'Garagentor öffnen? Ist der Bewegungsbereich frei?'
+      : 'Garagentor schließen? Sind Personen und Hindernisse entfernt?';
+
+    if (!confirm(question)) return;
+
+    const status = document.getElementById('garageStatus');
+    status.textContent = 'Befehl wird gesendet …';
+
+    try {
+      await api({ action: 'garage', state });
+      status.textContent = state === 'open'
+        ? 'Öffnungsbefehl gesendet.'
+        : 'Schließbefehl gesendet.';
+    } catch (error) {
+      status.textContent = 'Fehler: ' + error.message;
+    }
+  }
+
+  document.getElementById('garageOpen').onclick =
+    () => controlGarage('open');
+
+  document.getElementById('garageClose').onclick =
+    () => controlGarage('close');
+}
 function startPortal() {
   if (document.getElementById('logoutButton')) return;
   const button=document.createElement('button');
@@ -224,6 +267,7 @@ function startPortal() {
   button.onclick=()=>{localStorage.removeItem(STORAGE_KEY);location.reload();};
   document.querySelector('header').appendChild(button);
   createShellyControls();
+  createGarageControls();
 }
 
 if(localStorage.getItem(STORAGE_KEY)) {
