@@ -26,13 +26,24 @@ main{max-width:1500px;margin:24px auto;padding:0 20px 24px}
 .submenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .submenu a{background:#203b57;padding:13px;border-radius:10px;color:white;text-decoration:none}
 .submenu a:hover{background:#3c6287}
-.shelly-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;background:var(--panel);border:1px solid #29445f;border-radius:12px}
-.shelly-title{font-size:13px;font-weight:bold;color:var(--muted)}
-.shelly-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.shelly-label{font-size:12px}
-.shelly-controls button{border:0;border-radius:6px;background:#416f96;color:white;padding:5px 9px;font-size:11px;cursor:pointer}
-.shelly-controls button:hover{background:#5686ae}
-.shelly-status{font-size:10px;color:#b8cadd;min-width:28px}
+.device-panel{padding:18px}
+.device-panel h2{margin-bottom:10px}
+.device-section-title{margin-top:22px!important;padding-top:16px;border-top:1px solid #36516b}
+.device-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(100px,auto);align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #314b65}
+.device-row:last-child{border-bottom:0}
+.device-name{font-size:14px;font-weight:600}
+.device-actions{display:flex;gap:6px}
+.device-actions button{border:0;border-radius:6px;background:#416f96;color:white;padding:7px 11px;font-size:12px;cursor:pointer}
+.device-actions button:hover{background:#5686ae}
+.device-status{font-size:12px;color:#b8cadd;text-align:right}
+.device-status.pending{color:#d4b77a}
+.weather-station{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0;padding:12px;background:#243d59;border-radius:10px;font-size:13px}
+.stocks-note,.stocks-footnote{font-size:12px;color:var(--muted)}
+.stock-item{padding:12px 0;border-top:1px solid #36516b}
+.stock-heading{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px;margin-bottom:8px}
+.stock-heading span{color:var(--muted);font-size:12px;text-align:right}
+.tradingview-widget-container{height:230px;width:100%;overflow:hidden}
+.tradingview-chart{height:100%;width:100%}
 .weather-main{text-align:center;padding:18px;margin:12px 0;background:#243d59;border-radius:12px;color:white}
 #weatherIcon{font-size:55px}
 .weather-days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
@@ -57,6 +68,10 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
  .area{padding:16px}
  .weather-days{gap:5px}
  .weather-day{font-size:11px;padding:8px 3px}
+ .device-row{grid-template-columns:1fr auto;}
+ .device-status{grid-column:1/-1;text-align:left;}
+ .stock-heading{align-items:flex-start;flex-direction:column;gap:3px}
+ .tradingview-widget-container{height:210px}
 }
 </style>
 </head>
@@ -98,18 +113,31 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
       <a class="card" href="https://reinhardus.github.io/Nachtschicht/" target="_blank" rel="noopener">🚨 Nachtschicht</a>
     </section>
 
-    <section id="shellyControls" class="shelly-controls" aria-label="Steckdosensteuerung">
-      <span class="shelly-title">Steckdosen</span>
-      <div class="shelly-group">
-        <span class="shelly-label">Außenlicht</span>
-        <button id="shellyOn1" type="button">Ein</button><button id="shellyOff1" type="button">Aus</button>
-        <span class="shelly-status" id="shellyStatus1">Bereit</span>
+    <section id="shellyControls" class="area device-panel" aria-label="Haussteuerung">
+      <h2>Steckdosen</h2>
+      <div class="device-row">
+        <span class="device-name">Außenlicht</span>
+        <div class="device-actions"><button id="shellyOn1" type="button">Ein</button><button id="shellyOff1" type="button">Aus</button></div>
+        <span class="device-status" id="shellyStatus1">Bereit</span>
       </div>
-      <div class="shelly-group">
-        <span class="shelly-label">Weihnachtsbaum</span>
-        <button id="shellyOn2" type="button">Ein</button><button id="shellyOff2" type="button">Aus</button>
-        <span class="shelly-status" id="shellyStatus2">Bereit</span>
+      <div class="device-row">
+        <span class="device-name">Weihnachtsbaum</span>
+        <div class="device-actions"><button id="shellyOn2" type="button">Ein</button><button id="shellyOff2" type="button">Aus</button></div>
+        <span class="device-status" id="shellyStatus2">Bereit</span>
       </div>
+      <h2 class="device-section-title">Garagentor</h2>
+      <div class="device-row">
+        <span class="device-name">Garagentor</span>
+        <div class="device-actions"><button id="garageOpen" type="button">Öffnen</button><button id="garageClose" type="button">Schließen</button></div>
+        <span class="device-status" id="garageStatus">Bereit</span>
+      </div>
+      <h2 class="device-section-title">Weitere Haustechnik</h2>
+      <div class="device-row"><span class="device-name">Wasserentkalkung</span><span class="device-status pending">Noch nicht verbunden</span></div>
+      <div class="device-row"><span class="device-name">Wasserfilter</span><span class="device-status pending">Noch nicht verbunden</span></div>
+      <div class="device-row"><span class="device-name">Hausbatterie</span><span class="device-status pending">Noch nicht verbunden</span></div>
+      <div class="device-row"><span class="device-name">Photovoltaikanlage</span><span class="device-status pending">Noch nicht verbunden</span></div>
+      <div class="device-row"><span class="device-name">Wallbox</span><span class="device-status pending">Noch nicht verbunden</span></div>
+      <div class="device-row"><span class="device-name">Stromzähler</span><span class="device-status pending">Noch nicht verbunden</span></div>
     </section>
 
     <section class="area camera">
@@ -127,6 +155,7 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
       </div>
       <div class="weather-days" id="weatherDays"></div>
       <p id="weatherWarnings">DWD-Warnungen werden geprüft …</p>
+      <div class="weather-station"><strong>Wetterstation Balkon</strong><span class="device-status pending">Noch nicht verbunden</span></div>
       <a href="https://www.dwd.de/DE/wetter/wetter_node.html" target="_blank" rel="noopener">Detaillierte Wettervorhersage beim DWD</a>
     </section>
   </div>
@@ -138,11 +167,40 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
         <h3>🏆 Spielbetrieb und Tabellen</h3><p>Ergebnisse und Tabellen des Vereins</p>
       </a>
     </section>
+    <section class="area stocks-area">
+      <h2>Aktienkurse</h2>
+      <p class="stocks-note">Ein-Jahres-Ansicht · Xetra · Wochenverlauf</p>
+      <div class="stock-item">
+        <div class="stock-heading"><strong>MTU Aero Engines</strong><span>MTX · 327,60 € · −7,80 %</span></div>
+        <div class="tradingview-widget-container"><div id="chart-mtu" class="tradingview-widget-container__widget tradingview-chart"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+          {"autosize":true,"symbol":"XETR:MTX","interval":"W","timezone":"Europe/Berlin","theme":"dark","style":"1","locale":"de_DE","allow_symbol_change":false,"hide_top_toolbar":true,"hide_legend":true,"save_image":false,"calendar":false,"hide_volume":true,"range":"12M","support_host":"https://www.tradingview.com"}
+          </script>
+        </div>
+      </div>
+      <div class="stock-item">
+        <div class="stock-heading"><strong>SAP</strong><span>SAP · 195,50 € · −4,57 %</span></div>
+        <div class="tradingview-widget-container"><div id="chart-sap" class="tradingview-widget-container__widget tradingview-chart"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+          {"autosize":true,"symbol":"XETR:SAP","interval":"W","timezone":"Europe/Berlin","theme":"dark","style":"1","locale":"de_DE","allow_symbol_change":false,"hide_top_toolbar":true,"hide_legend":true,"save_image":false,"calendar":false,"hide_volume":true,"range":"12M","support_host":"https://www.tradingview.com"}
+          </script>
+        </div>
+      </div>
+      <div class="stock-item">
+        <div class="stock-heading"><strong>Lufthansa</strong><span>LHA · 8,98 € · +6,78 %</span></div>
+        <div class="tradingview-widget-container"><div id="chart-lha" class="tradingview-widget-container__widget tradingview-chart"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+          {"autosize":true,"symbol":"XETR:LHA","interval":"W","timezone":"Europe/Berlin","theme":"dark","style":"1","locale":"de_DE","allow_symbol_change":false,"hide_top_toolbar":true,"hide_legend":true,"save_image":false,"calendar":false,"hide_volume":true,"range":"12M","support_host":"https://www.tradingview.com"}
+          </script>
+        </div>
+      </div>
+      <p class="stocks-footnote">Letzte verfügbare Schlusskurse: 30.12.2026. Kursdaten im Chart können zeitverzögert sein.</p>
+    </section>
   </div>
 </div>
 </main>
 
-<footer>Familienportal Stand 30.12.2026</footer>
+<footer>Familienportal Stand 02.01.2027</footer>
 
 <script>
 const API_URL = 'https://icy-leaf-8e84familienportal-api.reinhardundsabine.workers.dev';
@@ -177,7 +235,7 @@ function showLogin() {
       localStorage.setItem(STORAGE_KEY, password);
       panel.remove();
       document.querySelector('main').style.display = '';
-      startPortal()
+      startPortal();
     } catch (error) {
       status.textContent = error.message;
     }
@@ -212,51 +270,25 @@ function createShellyControls() {
     document.getElementById('shellyOn' + device).onclick = () => switchShelly(device,'on');
     document.getElementById('shellyOff' + device).onclick = () => switchShelly(device,'off');
   });
-}
-function createGarageControls() {
-  if (document.getElementById('garageControls')) return;
-
-  const panel = document.createElement('section');
-  panel.id = 'garageControls';
-  panel.className = 'area';
-  panel.style.marginTop = '18px';
-
-  panel.innerHTML = `
-    <h2>🚗 Garagentor</h2>
-    <p>Meross Garagentorsteuerung</p>
-    <button class="refresh" id="garageOpen">Tor öffnen</button>
-    <button class="refresh" id="garageClose">Tor schließen</button>
-    <div class="status" id="garageStatus">Bereit</div>
-  `;
-
-  document.querySelector('main').append(panel);
 
   async function controlGarage(state) {
     const question = state === 'open'
       ? 'Garagentor öffnen? Ist der Bewegungsbereich frei?'
       : 'Garagentor schließen? Sind Personen und Hindernisse entfernt?';
-
     if (!confirm(question)) return;
-
     const status = document.getElementById('garageStatus');
     status.textContent = 'Befehl wird gesendet …';
-
     try {
-      await api({ action: 'garage', state });
-      status.textContent = state === 'open'
-        ? 'Öffnungsbefehl gesendet.'
-        : 'Schließbefehl gesendet.';
+      await api({action:'garage',state});
+      status.textContent = state === 'open' ? 'Öffnungsbefehl gesendet.' : 'Schließbefehl gesendet.';
     } catch (error) {
       status.textContent = 'Fehler: ' + error.message;
     }
   }
-
-  document.getElementById('garageOpen').onclick =
-    () => controlGarage('open');
-
-  document.getElementById('garageClose').onclick =
-    () => controlGarage('close');
+  document.getElementById('garageOpen').onclick = () => controlGarage('open');
+  document.getElementById('garageClose').onclick = () => controlGarage('close');
 }
+
 function startPortal() {
   if (document.getElementById('logoutButton')) return;
   const button=document.createElement('button');
@@ -267,7 +299,6 @@ function startPortal() {
   button.onclick=()=>{localStorage.removeItem(STORAGE_KEY);location.reload();};
   document.querySelector('header').appendChild(button);
   createShellyControls();
-  createGarageControls();
 }
 
 if(localStorage.getItem(STORAGE_KEY)) {
