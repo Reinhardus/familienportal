@@ -105,6 +105,7 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
       <a class="card" href="https://jo-wue.github.io/Ameisenbau/" target="_blank" rel="noopener">🐜 Ameisenbau starten</a>
       <a class="card" href="https://reinhardus.github.io/huschhusch/" target="_blank" rel="noopener">📯 Huschhusch</a>
       <a class="card" href="https://reinhardus.github.io/Nachtschicht/" target="_blank" rel="noopener">🚨 Nachtschicht</a>
+      <a class="card" href="https://reinhardus.github.io/Chronos/" target="_blank" rel="noopener">⏳ Chronos – Zeitreise-Abenteuer</a>
     </section>
     <section class="area">
       <h2>🏡 Familie</h2>
@@ -172,7 +173,7 @@ footer{text-align:center;padding:22px;color:#9eb2c7;font-size:13px}
     </section>
     <section class="area stocks-area">
       <h2>Aktienkurse</h2>
-      <p class="stocks-note">Ein-Jahres-Ansicht · Xetra · Wochenverlauf</p>
+      <p class="stocks-note">1 Jahr · Xetra · Wochenkerzen</p>
       <div class="stock-item">
         <button class="stock-toggle" type="button" aria-expanded="false" aria-controls="chart-mtu">
           <strong>MTU Aero Engines</strong><span>MTX · 327,60 € · −7,80 %</span>
@@ -304,10 +305,17 @@ function startPortal() {
       chart.setAttribute('aria-hidden', String(!opening));
       toggle.setAttribute('aria-expanded', String(opening));
       if (opening && !chart.dataset.loaded) {
+        // TradingView benötigt den Widget-Container als gemeinsamen Elternknoten
+        // für Widget-DIV und Embed-Script.
+        const container = document.createElement('div');
+        container.className = 'tradingview-widget-container';
+        container.style.cssText = 'height:100%;width:100%;';
+
         const widget = document.createElement('div');
         widget.className = 'tradingview-widget-container__widget';
-        widget.style.height = '100%';
-        chart.appendChild(widget);
+        widget.style.cssText = 'height:100%;width:100%;';
+        container.appendChild(widget);
+
         const config = {
           autosize:true, symbol:chart.dataset.symbol, interval:'W',
           timezone:'Europe/Berlin', theme:'dark', style:'1', locale:'de_DE',
@@ -317,10 +325,11 @@ function startPortal() {
         };
         const script = document.createElement('script');
         script.type = 'text/javascript';
-        script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
         script.async = true;
+        script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
         script.textContent = JSON.stringify(config);
-        chart.appendChild(script);
+        container.appendChild(script);
+        chart.appendChild(container);
         chart.dataset.loaded = 'true';
       }
     });
